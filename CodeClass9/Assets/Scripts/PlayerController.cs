@@ -1,10 +1,18 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
     //Variables
     //public static instance for singleton
     public static PlayerController instance;
+
+    public float speed = 4;
+
+    private Vector3 position;
+
+    public InputActionReference movement;
+
 
     //Awake happens first
     private void Awake()
@@ -33,6 +41,7 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        position = movement.action.ReadValue<Vector2>() * speed * Time.deltaTime;
+        transform.position += position;
     }
 }

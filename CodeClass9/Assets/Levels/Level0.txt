@@ -1,7 +1,7 @@
 wwwwwwwww
-wp   !! w
-w   !   w
-w    !  w
-w  !    w
-w!     *w
+wp      w
+w       w
+w       w
+w       w
+w      *w
 wwwwwwwww

@@ -14,6 +14,12 @@ public class ASCIILevelLoader : MonoBehaviour
     //int to hold the level number
     private int currentLevel = 0;
 
+    //add a variable for the player
+    private GameObject currentPlayer;
+
+    //var for the starting position
+    private Vector2 startPos;
+
     //Property wrapping currentLevel into a new loaded level;
     public int CurrentLevel
     {
@@ -22,6 +28,7 @@ public class ASCIILevelLoader : MonoBehaviour
         {
             currentLevel = value;
             LoadLevel();
+            ResetPlayer();
         }
     }
 
@@ -88,6 +95,12 @@ public class ASCIILevelLoader : MonoBehaviour
                     case 'p':
                         //make a player gameobject
                         newObj = Instantiate<GameObject>(player);
+                        //check if its the current player or make it the current player
+                        if (currentPlayer == null)
+                            currentPlayer = newObj;
+
+                        //save the position as the starting position but use offsets
+                        startPos = new Vector2(x + xOffset, -y + yOffset);
                         break;
 
                     //if the letter is w
@@ -134,4 +147,13 @@ public class ASCIILevelLoader : MonoBehaviour
 
         }
     }
+
+    public void ResetPlayer()
+    {
+        //return the player to the starting position
+        currentPlayer.transform.position = startPos;
+    }
+
+
+
 }

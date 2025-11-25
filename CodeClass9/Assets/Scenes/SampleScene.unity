@@ -370,7 +370,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c64c8ddcb79aec14c9abd45278627766, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  xOffset: 4
+  xOffset: -4
   yOffset: 4
   fileName: LevelNum.txt
   player: {fileID: 5612192666443902048, guid: 85bd1d4dcd34cba48b5c10056679da1c, type: 3}
